@@ -294,7 +294,21 @@ def scrape_eventbrite(city: str):
                             "latitude": lat,
                             "longitude": lng
                         }
-                        is_new = save_event(city.lower(), event_data)
+                        city_aliases = {
+                            "alacant": "alicante",
+                            "elx": "elche",
+                            "castelló de la plana": "castellon",
+                            "castellón": "castellon",
+                            "valència": "valencia",
+                            "xavia": "javea",
+                            "jàvea": "javea",
+                            "alfaz del pi":"alfaz",
+                            "l'alfas del pi":"alfaz",
+                            "dénia":"denia"
+                        }
+
+                        normalized_city = city_aliases.get(city.lower(), city.lower())
+                        is_new = save_event(normalized_city, event_data)
                         if is_new:
                             print(f"  ✓ Saved to database (new)")
                         else:
